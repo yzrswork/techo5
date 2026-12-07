@@ -224,6 +224,10 @@ def print_json(status, summary, model="hook-v1", file="export/hook-v1.3mf"):
 
 
 class PrintChainTests(LauncherTests):
+    def test_print_guide_mentions_spoken_name_and_mishearing(self):
+        self.assertIn("呼び名", cl.PRINT_GUIDE)
+        self.assertIn("聞き間違い", cl.PRINT_GUIDE)
+
     def setUp(self):
         super().setUp()
         self.chain = FakeChain(self.dir)
