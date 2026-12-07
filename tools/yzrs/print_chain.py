@@ -27,7 +27,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PRINT_WORDS = ("印刷", "プリントして", "プリントする", "刷って", "刷る", "刷り", "スライス")
+PRINT_WORDS = ("印刷", "プリントして", "プリントする", "刷って", "刷る", "刷り", "スライス", "すって", "スッテ")
 CONFIRM_WORDS = ("送って", "送信して", "プリンターに送って", "プリンタに送って")
 SOLIDCRAFT = ("open", "documents", "inspect_design", "check_parameters", "set_parameter", "measure", "save", "export")
 PREFIX = "mcp__solidcraft__"

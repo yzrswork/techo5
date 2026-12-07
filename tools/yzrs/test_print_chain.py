@@ -62,7 +62,7 @@ class GuardTests(unittest.TestCase):
 
 class WordTests(unittest.TestCase):
     def test_print_and_confirm_words(self):
-        for text in ("工具掛けの穴の間隔を26にして刷って", "これを印刷して", "スライスだけして", "もう一個プリントして"):
+        for text in ("工具掛けの穴の間隔を26にして刷って", "これを印刷して", "スライスだけして", "もう一個プリントして", "ネジザウルスの差し込み掛けをすって"):
             self.assertTrue(pc.is_print(text), text)
         for text in ("棚の寸法を計算して", "プリンターの調子はどう", "テストを直して"):
             self.assertFalse(pc.is_print(text), text)
