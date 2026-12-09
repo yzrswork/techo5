@@ -43,6 +43,7 @@ func (d *Display) yzrsTap(x, y int) {
 		feature.Get().Scroll(dir)
 	}
 	feature.Get().TapWake(x, y)
+	feature.Get().TapStandby(x, y)
 	if mode, ok := core.ModeAt(x, y); ok {
 		feature.Get().Select(mode)
 	}
@@ -50,6 +51,14 @@ func (d *Display) yzrsTap(x, y int) {
 		d.showSheet(true)
 	}
 	d.wake()
+}
+
+// yzrsStandby is the VOICE tab's standby switch (2026-12-09): while it is on, the
+// screen is night (nightNow), so it goes dark after a quiet while and only a tap
+// lights it again, for a while. Only with YZRS running.
+func yzrsStandby() bool {
+	f := feature.Get()
+	return f.Enabled() && f.StandbyOn()
 }
 
 // yzrsSwipe takes a vertical swipe that starts on the YZRS timeline below the top

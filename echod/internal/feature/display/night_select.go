@@ -97,6 +97,10 @@ func nightHoursSelect(d *Display) *esphome.Select {
 // holds until they next start or end the night, and no longer than a day; left to Home Assistant, it
 // holds until it is turned again.
 func nightNow(now time.Time) bool {
+	// YZRS standby (2026-12-09) is a night that lasts until it is switched off (display/yzrs.go).
+	if yzrsStandby() {
+		return true
+	}
 	sc := config.Get().Screen
 	hours := !sc.NightByHA && config.InWindow(sc.Night, now)
 	if sc.NightOverride != "on" && sc.NightOverride != "off" {
