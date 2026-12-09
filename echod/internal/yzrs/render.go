@@ -259,6 +259,7 @@ type Frame struct {
 	Route    RouteNotice // where the last keyword utterance went (phase 2B)
 	WakeOn   bool        // phase 3B: the wake word is listened for
 	WakeWord string      // phase 3B: the phrase on trial, for the VOICE tab
+	Standby  bool        // 2026-12-09: the screen is kept dark until tapped
 }
 
 // Draw uses the same native raster path in the daemon and the PC screenshot tool.
@@ -331,9 +332,11 @@ func (r *Renderer) Draw(dst draw.Image, f Frame) {
 			if f.Route.Text != "" {
 				line += "：" + f.Route.Text
 			}
-			r.text(dst, contentLeft, 356, contentWidth, line, r.normal, navy)
+			// Short of the standby switch's caption on the right (2026-12-09).
+			r.text(dst, contentLeft, 356, standbyToggle.Min.X-contentLeft-24, line, r.normal, navy)
 		}
 		r.drawWakeToggle(dst, f)
+		r.drawStandbyToggle(dst, f)
 	}
 	for i, name := range Modes {
 		box := NavBounds(i)

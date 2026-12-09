@@ -85,3 +85,41 @@ func TestWakeToggleAndListeningSign(t *testing.T) {
 		t.Fatal("wake switch does not show its state")
 	}
 }
+
+// 2026-12-09: the standby switch sits under the wake switch on VOICE only, and
+// draws differently on and off.
+func TestStandbyToggle(t *testing.T) {
+	if !StandbyToggleAt(ModeVoice, 700, 280) || StandbyToggleAt(ModeClock, 700, 280) ||
+		StandbyToggleAt(ModeVoice, 300, 280) || StandbyToggleAt(ModeVoice, 700, 170) {
+		t.Fatal("standby switch hit area")
+	}
+	if !standbyToggle.Inset(-8).Intersect(wakeToggle.Inset(-8)).Empty() {
+		t.Fatal("standby and wake switches overlap")
+	}
+	r, err := NewRenderer()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Close()
+	off := image.NewRGBA(image.Rect(0, 0, 960, 480))
+	on := image.NewRGBA(image.Rect(0, 0, 960, 480))
+	f := Frame{Now: fixtureTime, Mode: ModeVoice}
+	r.Draw(off, f)
+	f.Standby = true
+	r.Draw(on, f)
+	inside, outside := 0, 0
+	for y := 0; y < 480; y++ {
+		for x := 0; x < 960; x++ {
+			if off.RGBAAt(x, y) != on.RGBAAt(x, y) {
+				if image.Pt(x, y).In(standbyToggle) {
+					inside++
+				} else {
+					outside++
+				}
+			}
+		}
+	}
+	if inside == 0 || outside != 0 {
+		t.Fatalf("standby drawn wrong: %d inside, %d outside", inside, outside)
+	}
+}

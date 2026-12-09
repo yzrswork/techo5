@@ -194,6 +194,7 @@ func (f *Feature) Frame(now time.Time) core.Frame {
 	v.Timeline = f.posts()
 	v.Route = route
 	v.WakeOn, v.WakeWord = f.WakeOn(), wakeWord
+	v.Standby = f.StandbyOn()
 	// A scrolled timeline returns to the newest post after a quiet while.
 	if now.Sub(scrolledAt) < scrollHold {
 		v.Scroll = core.ScrollIndex(v.Timeline, scrollID, scroll)

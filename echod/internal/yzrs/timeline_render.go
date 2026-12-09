@@ -439,6 +439,26 @@ func (r *Renderer) drawWakeToggle(dst draw.Image, f Frame) {
 	}
 }
 
+// 2026-12-09: the standby switch on the VOICE tab, under the wake switch. On,
+// the screen stays dark until it is tapped (display/yzrs.go).
+var standbyToggle = image.Rect(640, 256, 912, 312)
+
+// StandbyToggleAt reports whether a tap on the given tab is on the standby switch.
+func StandbyToggleAt(mode, x, y int) bool {
+	return mode == ModeVoice && image.Pt(x, y).In(standbyToggle.Inset(-8))
+}
+
+func (r *Renderer) drawStandbyToggle(dst draw.Image, f Frame) {
+	label, fill, fg := "スタンバイ OFF", tile, muted
+	if f.Standby {
+		label, fill, fg = "スタンバイ ON", navy, paper
+	}
+	roundedRect(dst, standbyToggle, 12, rule)
+	roundedRect(dst, standbyToggle.Inset(1), 11, fill)
+	r.center(dst, standbyToggle.Min.X, standbyToggle.Min.Y+37, standbyToggle.Dx(), label, r.normal, fg)
+	r.center(dst, standbyToggle.Min.X, standbyToggle.Max.Y+28, standbyToggle.Dx(), "タップするまで画面を消す", r.small, muted)
+}
+
 func (r *Renderer) drawListening(dst draw.Image) {
 	box := image.Rect(170, 110, 790, 350)
 	roundedRect(dst, box.Inset(-4), 26, rust)
